@@ -1,0 +1,610 @@
+// ============================================
+// CARDS - ASEGURA
+// Estilos de tarjetas
+// ============================================
+
+// ============================================
+// BASE CARD
+// ============================================
+
+.card {
+    @include card;
+    
+    &__header {
+        margin-bottom: $spacing-4;
+    }
+    
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        background: rgba($color-security-red, 0.1);
+        border: 1px solid rgba($color-security-red, 0.2);
+        border-radius: $border-radius-lg;
+        margin-bottom: $spacing-4;
+        transition: all $transition-base;
+        
+        svg {
+            width: 28px;
+            height: 28px;
+            color: $color-security-red;
+        }
+        
+        &:hover {
+            background: $color-security-red;
+            border-color: $color-security-red;
+            
+            svg {
+                color: $color-white;
+            }
+        }
+    }
+    
+    &__title {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-semibold;
+        color: $color-white;
+        margin-bottom: $spacing-2;
+    }
+    
+    &__subtitle {
+        font-size: $font-size-sm;
+        color: $color-silver-muted;
+        margin-bottom: $spacing-3;
+    }
+    
+    &__content {
+        font-size: $font-size-base;
+        color: $color-gray-300;
+        line-height: $line-height-relaxed;
+    }
+    
+    &__footer {
+        margin-top: $spacing-6;
+        padding-top: $spacing-4;
+        border-top: 1px solid rgba($color-silver, 0.1);
+    }
+    
+    // Variante flat
+    &--flat {
+        @include card-flat;
+    }
+    
+    // Variante bordered
+    &--bordered {
+        background: transparent;
+        border: 1px solid rgba($color-silver, 0.2);
+        
+        &:hover {
+            border-color: $color-security-red;
+        }
+    }
+    
+    // Variante ghost
+    &--ghost {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        
+        &:hover {
+            transform: none;
+            box-shadow: none;
+            background: rgba($color-silver, 0.05);
+        }
+    }
+}
+
+// ============================================
+// SERVICE CARD
+// ============================================
+
+.service-card {
+    position: relative;
+    background: $effect-gradient-card;
+    border: 1px solid rgba($color-silver, 0.1);
+    border-radius: $border-radius-xl;
+    padding: $spacing-6;
+    overflow: hidden;
+    transition: all $transition-normal;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, $color-security-red, $color-security-red-light);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform $transition-normal;
+    }
+    
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: $shadow-card, $shadow-glow-silver;
+        border-color: rgba($color-silver, 0.2);
+        
+        &::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card__icon {
+            background: $color-security-red;
+            border-color: $color-security-red;
+            
+            svg {
+                color: $color-white;
+            }
+        }
+        
+        .service-card__arrow {
+            transform: translateX(5px);
+            color: $color-security-red;
+        }
+    }
+    
+    &__number {
+        position: absolute;
+        top: $spacing-4;
+        right: $spacing-4;
+        font-size: $font-size-4xl;
+        font-weight: $font-weight-bold;
+        color: rgba($color-silver, 0.1);
+        line-height: 1;
+    }
+    
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 70px;
+        height: 70px;
+        background: rgba($color-silver, 0.05);
+        border: 1px solid rgba($color-silver, 0.2);
+        border-radius: $border-radius-lg;
+        margin-bottom: $spacing-5;
+        transition: all $transition-base;
+        
+        svg {
+            width: 32px;
+            height: 32px;
+            color: $color-silver;
+            transition: color $transition-base;
+        }
+    }
+    
+    &__title {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-semibold;
+        color: $color-white;
+        margin-bottom: $spacing-3;
+    }
+    
+    &__description {
+        font-size: $font-size-base;
+        color: $color-gray-400;
+        line-height: $line-height-relaxed;
+        margin-bottom: $spacing-4;
+    }
+    
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: $spacing-2;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-silver;
+        text-decoration: none;
+        transition: color $transition-fast;
+        
+        svg {
+            width: 18px;
+            height: 18px;
+            transition: transform $transition-fast;
+        }
+        
+        &:hover {
+            color: $color-security-red;
+        }
+    }
+    
+    &__arrow {
+        transition: all $transition-fast;
+    }
+}
+
+// ============================================
+// FEATURE CARD
+// ============================================
+
+.feature-card {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-4;
+    padding: $spacing-5;
+    background: transparent;
+    border-radius: $border-radius-lg;
+    transition: all $transition-base;
+    
+    &:hover {
+        background: rgba($color-silver, 0.05);
+    }
+    
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        background: rgba($color-security-red, 0.1);
+        border-radius: $border-radius-md;
+        
+        svg {
+            width: 24px;
+            height: 24px;
+            color: $color-security-red;
+        }
+    }
+    
+    &__content {
+        flex: 1;
+    }
+    
+    &__title {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-white;
+        margin-bottom: $spacing-2;
+    }
+    
+    &__description {
+        font-size: $font-size-sm;
+        color: $color-gray-400;
+        line-height: $line-height-relaxed;
+    }
+}
+
+// ============================================
+// TESTIMONIAL CARD
+// ============================================
+
+.testimonial-card {
+    background: $color-midnight-light;
+    border: 1px solid rgba($color-silver, 0.1);
+    border-radius: $border-radius-xl;
+    padding: $spacing-8;
+    position: relative;
+    
+    &__quote {
+        position: absolute;
+        top: $spacing-4;
+        left: $spacing-6;
+        font-size: $font-size-6xl;
+        color: rgba($color-security-red, 0.2);
+        line-height: 1;
+    }
+    
+    &__content {
+        font-size: $font-size-lg;
+        color: $color-gray-300;
+        line-height: $line-height-relaxed;
+        margin-bottom: $spacing-6;
+        position: relative;
+        z-index: 1;
+    }
+    
+    &__author {
+        display: flex;
+        align-items: center;
+        gap: $spacing-4;
+    }
+    
+    &__avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, $color-security-red, $color-security-red-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+    }
+    
+    &__info {
+        &-name {
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            color: $color-white;
+        }
+        
+        &-position {
+            font-size: $font-size-sm;
+            color: $color-gray-500;
+        }
+    }
+    
+    &__rating {
+        display: flex;
+        gap: $spacing-1;
+        margin-top: $spacing-3;
+        
+        svg {
+            width: 16px;
+            height: 16px;
+            color: #fbbf24;
+        }
+    }
+}
+
+// ============================================
+// STAT CARD
+// ============================================
+
+.stat-card {
+    text-align: center;
+    padding: $spacing-6;
+    
+    &__number {
+        font-size: $font-size-5xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        line-height: 1;
+        margin-bottom: $spacing-2;
+        
+        @include desktop {
+            font-size: $font-size-6xl;
+        }
+    }
+    
+    &__suffix {
+        font-size: $font-size-3xl;
+        color: $color-security-red;
+    }
+    
+    &__label {
+        font-size: $font-size-base;
+        color: $color-silver-muted;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        margin: 0 auto $spacing-4;
+        background: rgba($color-security-red, 0.1);
+        border-radius: $border-radius-lg;
+        
+        svg {
+            width: 28px;
+            height: 28px;
+            color: $color-security-red;
+        }
+    }
+}
+
+// ============================================
+// BLOG CARD
+// ============================================
+
+.blog-card {
+    background: $color-midnight-light;
+    border: 1px solid rgba($color-silver, 0.1);
+    border-radius: $border-radius-xl;
+    overflow: hidden;
+    transition: all $transition-normal;
+    
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: $shadow-card;
+        border-color: rgba($color-silver, 0.2);
+        
+        .blog-card__image img {
+            transform: scale(1.05);
+        }
+    }
+    
+    &__image {
+        position: relative;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform $transition-slow;
+        }
+        
+        &-category {
+            position: absolute;
+            top: $spacing-4;
+            left: $spacing-4;
+            padding: $spacing-1 $spacing-3;
+            background: $color-security-red;
+            color: $color-white;
+            font-size: $font-size-xs;
+            font-weight: $font-weight-semibold;
+            text-transform: uppercase;
+            border-radius: $border-radius-sm;
+        }
+    }
+    
+    &__content {
+        padding: $spacing-6;
+    }
+    
+    &__meta {
+        display: flex;
+        align-items: center;
+        gap: $spacing-4;
+        margin-bottom: $spacing-3;
+        font-size: $font-size-sm;
+        color: $color-gray-500;
+        
+        span {
+            display: flex;
+            align-items: center;
+            gap: $spacing-1;
+            
+            svg {
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+    
+    &__title {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-semibold;
+        color: $color-white;
+        margin-bottom: $spacing-3;
+        line-height: $line-height-tight;
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color $transition-fast;
+            
+            &:hover {
+                color: $color-security-red;
+            }
+        }
+    }
+    
+    &__excerpt {
+        font-size: $font-size-base;
+        color: $color-gray-400;
+        line-height: $line-height-relaxed;
+        @include line-clamp(3);
+    }
+    
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: $spacing-4;
+        padding-top: $spacing-4;
+        border-top: 1px solid rgba($color-silver, 0.1);
+    }
+    
+    &__author {
+        display: flex;
+        align-items: center;
+        gap: $spacing-2;
+        
+        &-name {
+            font-size: $font-size-sm;
+            color: $color-silver;
+        }
+    }
+    
+    &__link {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-security-red;
+        text-decoration: none;
+        
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+// ============================================
+// TEAM CARD
+// ============================================
+
+.team-card {
+    text-align: center;
+    
+    &__image {
+        position: relative;
+        aspect-ratio: 1;
+        border-radius: $border-radius-xl;
+        overflow: hidden;
+        margin-bottom: $spacing-4;
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform $transition-slow;
+        }
+        
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba($color-midnight, 0.8), transparent);
+        }
+    }
+    
+    &:hover &__image img {
+        transform: scale(1.05);
+    }
+    
+    &__social {
+        position: absolute;
+        bottom: $spacing-4;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: $spacing-2;
+        z-index: 1;
+        
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba($color-white, 0.1);
+            border-radius: 50%;
+            color: $color-white;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all $transition-base;
+            
+            &:hover {
+                background: $color-security-red;
+            }
+        }
+    }
+    
+    &:hover &__social a {
+        opacity: 1;
+        transform: translateY(0);
+        
+        @for $i from 1 through 3 {
+            &:nth-child(#{$i}) {
+                transition-delay: #{$i * 0.1}s;
+            }
+        }
+    }
+    
+    &__name {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-semibold;
+        color: $color-white;
+        margin-bottom: $spacing-1;
+    }
+    
+    &__position {
+        font-size: $font-size-sm;
+        color: $color-security-red;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+}
+

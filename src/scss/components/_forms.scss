@@ -1,0 +1,477 @@
+// ============================================
+// FORMS - ASEGURA
+// Estilos de formularios
+// ============================================
+
+// ============================================
+// FORM GROUP
+// ============================================
+
+.form {
+    &-group {
+        margin-bottom: $spacing-5;
+    }
+    
+    &-label {
+        display: block;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-silver;
+        margin-bottom: $spacing-2;
+        
+        &--required {
+            &::after {
+                content: '*';
+                color: $color-security-red;
+                margin-left: $spacing-1;
+            }
+        }
+    }
+    
+    &-hint {
+        font-size: $font-size-xs;
+        color: $color-gray-500;
+        margin-top: $spacing-1;
+    }
+    
+    &-error {
+        font-size: $font-size-xs;
+        color: $color-security-red;
+        margin-top: $spacing-1;
+    }
+}
+
+// ============================================
+// INPUT
+// ============================================
+
+.input {
+    @include input-base;
+    
+    &--error {
+        border-color: $color-security-red;
+        
+        &:focus {
+            border-color: $color-security-red;
+            box-shadow: 0 0 0 3px rgba($color-security-red, 0.2);
+        }
+    }
+    
+    &--success {
+        border-color: $color-success;
+        
+        &:focus {
+            border-color: $color-success;
+            box-shadow: 0 0 0 3px rgba($color-success, 0.2);
+        }
+    }
+    
+    &--lg {
+        height: 56px;
+        font-size: $font-size-lg;
+    }
+    
+    &--sm {
+        height: 40px;
+        font-size: $font-size-sm;
+    }
+}
+
+// ============================================
+// TEXTAREA
+// ============================================
+
+textarea.input {
+    height: auto;
+    min-height: 120px;
+    resize: vertical;
+}
+
+// ============================================
+// SELECT
+// ============================================
+
+.select-wrapper {
+    position: relative;
+    
+    select.input {
+        @include input-base;
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23c0c0c0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right $spacing-4 center;
+        background-size: 20px;
+        padding-right: $spacing-12;
+    }
+}
+
+// ============================================
+// CHECKBOX & RADIO
+// ============================================
+
+.checkbox,
+.radio {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-3;
+    cursor: pointer;
+    
+    input {
+        @include visually-hidden;
+        
+        &:checked + .checkbox__box,
+        &:checked + .radio__box {
+            background: $color-security-red;
+            border-color: $color-security-red;
+            
+            svg {
+                opacity: 1;
+            }
+        }
+        
+        &:focus + .checkbox__box,
+        &:focus + .radio__box {
+            box-shadow: $input-focus-shadow;
+        }
+        
+        &:disabled + .checkbox__box,
+        &:disabled + .radio__box {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+    
+    &__box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        background: transparent;
+        border: 2px solid rgba($color-silver, 0.3);
+        border-radius: $border-radius-sm;
+        transition: all $transition-fast;
+        
+        svg {
+            width: 14px;
+            height: 14px;
+            color: $color-white;
+            opacity: 0;
+            transition: opacity $transition-fast;
+        }
+    }
+    
+    &__label {
+        font-size: $font-size-sm;
+        color: $color-gray-300;
+        line-height: $line-height-normal;
+        
+        a {
+            color: $color-security-red;
+            
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+.radio {
+    .radio__box {
+        border-radius: 50%;
+    }
+}
+
+// ============================================
+// TOGGLE SWITCH
+// ============================================
+
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+    cursor: pointer;
+    
+    input {
+        @include visually-hidden;
+        
+        &:checked + .toggle__switch {
+            background: $color-security-red;
+            
+            &::after {
+                transform: translateX(20px);
+            }
+        }
+        
+        &:focus + .toggle__switch {
+            box-shadow: $input-focus-shadow;
+        }
+    }
+    
+    &__switch {
+        position: relative;
+        width: 44px;
+        height: 24px;
+        background: rgba($color-silver, 0.2);
+        border-radius: 12px;
+        transition: all $transition-fast;
+        
+        &::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: $color-white;
+            border-radius: 50%;
+            transition: transform $transition-fast;
+        }
+    }
+    
+    &__label {
+        font-size: $font-size-sm;
+        color: $color-gray-300;
+    }
+}
+
+// ============================================
+// FILE INPUT
+// ============================================
+
+.file-input {
+    &__wrapper {
+        position: relative;
+    }
+    
+    &__input {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 1;
+    }
+    
+    &__dropzone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 150px;
+        padding: $spacing-6;
+        background: rgba($color-white, 0.03);
+        border: 2px dashed rgba($color-silver, 0.2);
+        border-radius: $border-radius-lg;
+        text-align: center;
+        transition: all $transition-fast;
+        
+        &:hover,
+        &.dragover {
+            border-color: $color-security-red;
+            background: rgba($color-security-red, 0.05);
+        }
+        
+        svg {
+            width: 40px;
+            height: 40px;
+            color: $color-gray-500;
+            margin-bottom: $spacing-3;
+        }
+        
+        p {
+            font-size: $font-size-sm;
+            color: $color-gray-400;
+            margin-bottom: $spacing-1;
+            
+            strong {
+                color: $color-security-red;
+            }
+        }
+        
+        span {
+            font-size: $font-size-xs;
+            color: $color-gray-500;
+        }
+    }
+    
+    &__preview {
+        display: flex;
+        align-items: center;
+        gap: $spacing-3;
+        padding: $spacing-3;
+        background: rgba($color-white, 0.05);
+        border-radius: $border-radius-md;
+        margin-top: $spacing-3;
+        
+        &-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: $color-security-red;
+            border-radius: $border-radius-sm;
+            
+            svg {
+                width: 20px;
+                height: 20px;
+                color: $color-white;
+            }
+        }
+        
+        &-info {
+            flex: 1;
+        }
+        
+        &-name {
+            font-size: $font-size-sm;
+            color: $color-white;
+            margin-bottom: 2px;
+        }
+        
+        &-size {
+            font-size: $font-size-xs;
+            color: $color-gray-500;
+        }
+        
+        &-remove {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: transparent;
+            border: none;
+            color: $color-gray-400;
+            cursor: pointer;
+            border-radius: $border-radius-sm;
+            transition: all $transition-fast;
+            
+            &:hover {
+                background: rgba($color-security-red, 0.1);
+                color: $color-security-red;
+            }
+            
+            svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+    }
+}
+
+// ============================================
+// SEARCH INPUT
+// ============================================
+
+.search-input {
+    position: relative;
+    
+    &__icon {
+        position: absolute;
+        left: $spacing-4;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        color: $color-gray-500;
+        pointer-events: none;
+    }
+    
+    .input {
+        padding-left: $spacing-12;
+    }
+    
+    &__clear {
+        position: absolute;
+        right: $spacing-3;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        background: transparent;
+        border: none;
+        color: $color-gray-500;
+        cursor: pointer;
+        border-radius: 50%;
+        opacity: 0;
+        visibility: hidden;
+        transition: all $transition-fast;
+        
+        &.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        &:hover {
+            background: rgba($color-white, 0.1);
+            color: $color-white;
+        }
+        
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+    }
+}
+
+// ============================================
+// FORM ROW
+// ============================================
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-5;
+    
+    @include tablet {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    &--3 {
+        @include tablet {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+}
+
+// ============================================
+// FORM SECTION
+// ============================================
+
+.form-section {
+    margin-bottom: $spacing-8;
+    
+    &__title {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-white;
+        margin-bottom: $spacing-4;
+        padding-bottom: $spacing-3;
+        border-bottom: 1px solid rgba($color-silver, 0.1);
+    }
+}
+
+// ============================================
+// SEARCH FORM
+// ============================================
+
+.search-form {
+    display: flex;
+    gap: $spacing-3;
+    
+    .input {
+        flex: 1;
+    }
+    
+    .btn {
+        flex-shrink: 0;
+    }
+}
+

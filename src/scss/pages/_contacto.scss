@@ -1,0 +1,456 @@
+// ============================================
+// CONTACTO - ASEGURA
+// Estilos de la página de contacto
+// ============================================
+
+// ============================================
+// CONTACT HERO
+// ============================================
+
+.contact-hero {
+    position: relative;
+    padding: calc($nav-height-mobile + $spacing-12) 0 $spacing-12;
+    background: $color-midnight;
+    overflow: hidden;
+    
+    @include tablet {
+        padding: calc($nav-height + $spacing-16) 0 $spacing-16;
+    }
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(ellipse at 80% 20%, rgba($color-security-red, 0.1) 0%, transparent 50%),
+            linear-gradient(180deg, $color-midnight 0%, $color-midnight-light 100%);
+        pointer-events: none;
+    }
+    
+    &__container {
+        @include container;
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+    
+    &__title {
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-4;
+        
+        @include tablet {
+            font-size: $font-size-4xl;
+        }
+        
+        @include desktop {
+            font-size: $font-size-5xl;
+        }
+    }
+    
+    &__subtitle {
+        font-size: $font-size-lg;
+        color: $color-gray-400;
+        max-width: 600px;
+        margin: 0 auto;
+        
+        @include tablet {
+            font-size: $font-size-xl;
+        }
+    }
+}
+
+// ============================================
+// CONTACT INFO
+// ============================================
+
+.contact-info {
+    @include section;
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-6;
+        
+        @include tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        @include desktop {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    
+    &__card {
+        background: $color-midnight-light;
+        border: 1px solid rgba($color-silver, 0.1);
+        border-radius: $border-radius-xl;
+        padding: $spacing-6;
+        text-align: center;
+        transition: all $transition-base;
+        
+        &:hover {
+            border-color: $color-security-red;
+            transform: translateY(-4px);
+        }
+        
+        &-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto $spacing-4;
+            background: rgba($color-security-red, 0.1);
+            border-radius: $border-radius-lg;
+            
+            svg {
+                width: 28px;
+                height: 28px;
+                color: $color-security-red;
+            }
+        }
+        
+        &-title {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            color: $color-white;
+            margin-bottom: $spacing-2;
+        }
+        
+        &-text {
+            font-size: $font-size-base;
+            color: $color-gray-400;
+            
+            a {
+                color: inherit;
+                text-decoration: none;
+                transition: color $transition-fast;
+                
+                &:hover {
+                    color: $color-security-red;
+                }
+            }
+        }
+    }
+}
+
+// ============================================
+// CONTACT FORM SECTION
+// ============================================
+
+.contact-form-section {
+    @include section-alt;
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-8;
+        
+        @include desktop {
+            grid-template-columns: 1fr 1.2fr;
+            gap: $spacing-12;
+        }
+    }
+    
+    &__info {
+        &-title {
+            font-size: $font-size-2xl;
+            font-weight: $font-weight-bold;
+            color: $color-white;
+            margin-bottom: $spacing-4;
+            
+            @include tablet {
+                font-size: $font-size-3xl;
+            }
+        }
+        
+        &-description {
+            font-size: $font-size-base;
+            color: $color-gray-400;
+            line-height: $line-height-relaxed;
+            margin-bottom: $spacing-8;
+        }
+        
+        &-list {
+            margin-bottom: $spacing-6;
+            
+            li {
+                display: flex;
+                align-items: flex-start;
+                gap: $spacing-3;
+                margin-bottom: $spacing-4;
+                font-size: $font-size-base;
+                color: $color-gray-300;
+                
+                svg {
+                    width: 20px;
+                    height: 20px;
+                    color: $color-security-red;
+                    flex-shrink: 0;
+                    margin-top: 2px;
+                }
+            }
+        }
+        
+        &-social {
+            &-title {
+                font-size: $font-size-sm;
+                font-weight: $font-weight-semibold;
+                color: $color-white;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-bottom: $spacing-4;
+            }
+            
+            &-links {
+                display: flex;
+                gap: $spacing-3;
+            }
+        }
+    }
+    
+    &__form {
+        background: $color-midnight;
+        border: 1px solid rgba($color-silver, 0.1);
+        border-radius: $border-radius-xl;
+        padding: $spacing-6;
+        
+        @include tablet {
+            padding: $spacing-8;
+        }
+        
+        &-title {
+            font-size: $font-size-xl;
+            font-weight: $font-weight-semibold;
+            color: $color-white;
+            margin-bottom: $spacing-2;
+        }
+        
+        &-subtitle {
+            font-size: $font-size-sm;
+            color: $color-gray-500;
+            margin-bottom: $spacing-6;
+        }
+    }
+}
+
+// ============================================
+// MAP SECTION
+// ============================================
+
+.map-section {
+    @include section;
+    background: $color-midnight-light;
+    padding: 0;
+    
+    &__container {
+        @include container;
+    }
+    
+    &__wrapper {
+        position: relative;
+        border-radius: $border-radius-xl;
+        overflow: hidden;
+        aspect-ratio: 16/9;
+        
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%) invert(92%) contrast(83%);
+        }
+    }
+}
+
+// ============================================
+// FAQ SECTION
+// ============================================
+
+.faq-section {
+    @include section;
+    
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-12;
+    }
+    
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-3;
+        
+        @include tablet {
+            font-size: $font-size-3xl;
+        }
+    }
+    
+    &__subtitle {
+        font-size: $font-size-base;
+        color: $color-gray-400;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    &__list {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+}
+
+// ============================================
+// FAQ ITEM
+// ============================================
+
+.faq-item {
+    background: $color-midnight-light;
+    border: 1px solid rgba($color-silver, 0.1);
+    border-radius: $border-radius-lg;
+    margin-bottom: $spacing-4;
+    overflow: hidden;
+    
+    &:last-child {
+        margin-bottom: 0;
+    }
+    
+    &__question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: $spacing-5;
+        cursor: pointer;
+        transition: background $transition-fast;
+        
+        &:hover {
+            background: rgba($color-silver, 0.05);
+        }
+        
+        h3 {
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            color: $color-white;
+            margin: 0;
+            flex: 1;
+            padding-right: $spacing-4;
+        }
+        
+        svg {
+            width: 24px;
+            height: 24px;
+            color: $color-silver;
+            flex-shrink: 0;
+            transition: transform $transition-fast;
+        }
+    }
+    
+    &.active &__question svg {
+        transform: rotate(180deg);
+    }
+    
+    &__answer {
+        display: none;
+        padding: 0 $spacing-5 $spacing-5;
+        
+        p {
+            font-size: $font-size-base;
+            color: $color-gray-400;
+            line-height: $line-height-relaxed;
+            margin: 0;
+        }
+    }
+    
+    &.active &__answer {
+        display: block;
+    }
+}
+
+// ============================================
+// OFFICE HOURS
+// ============================================
+
+.office-hours {
+    @include section-alt;
+    
+    &__container {
+        @include container;
+    }
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-8;
+        align-items: center;
+        
+        @include desktop {
+            grid-template-columns: 1fr 1fr;
+            gap: $spacing-12;
+        }
+    }
+    
+    &__content {
+        &-title {
+            font-size: $font-size-2xl;
+            font-weight: $font-weight-bold;
+            color: $color-white;
+            margin-bottom: $spacing-4;
+            
+            @include tablet {
+                font-size: $font-size-3xl;
+            }
+        }
+        
+        &-description {
+            font-size: $font-size-base;
+            color: $color-gray-400;
+            line-height: $line-height-relaxed;
+            margin-bottom: $spacing-6;
+        }
+    }
+    
+    &__schedule {
+        &-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: $spacing-4 0;
+            border-bottom: 1px solid rgba($color-silver, 0.1);
+            
+            &:last-child {
+                border-bottom: none;
+            }
+            
+            &-day {
+                font-size: $font-size-base;
+                font-weight: $font-weight-medium;
+                color: $color-white;
+            }
+            
+            &-time {
+                font-size: $font-size-base;
+                color: $color-gray-400;
+                
+                &.closed {
+                    color: $color-security-red;
+                }
+            }
+        }
+    }
+    
+    &__image {
+        border-radius: $border-radius-xl;
+        overflow: hidden;
+        
+        img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+    }
+}
+

@@ -1,0 +1,475 @@
+// ============================================
+// CTA - ASEGURA
+// Estilos de llamadas a acción
+// ============================================
+
+// ============================================
+// CTA SECTION
+// ============================================
+
+.cta-section {
+    position: relative;
+    padding: $spacing-16 0;
+    background: $color-midnight;
+    overflow: hidden;
+    
+    @include tablet {
+        padding: $spacing-20 0;
+    }
+    
+    @include desktop {
+        padding: $spacing-24 0;
+    }
+    
+    // Background pattern
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 50%, rgba($color-security-red, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 50%, rgba($color-silver, 0.05) 0%, transparent 50%);
+        pointer-events: none;
+    }
+    
+    // Grid pattern
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            linear-gradient(rgba($color-silver, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba($color-silver, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        pointer-events: none;
+    }
+    
+    &__container {
+        @include container;
+        position: relative;
+        z-index: 1;
+    }
+    
+    &__content {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    &__subtitle {
+        display: inline-block;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-security-red;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: $spacing-4;
+    }
+    
+    &__title {
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        line-height: $line-height-tight;
+        margin-bottom: $spacing-4;
+        
+        @include tablet {
+            font-size: $font-size-4xl;
+        }
+        
+        @include desktop {
+            font-size: $font-size-5xl;
+        }
+    }
+    
+    &__description {
+        font-size: $font-size-lg;
+        color: $color-gray-400;
+        line-height: $line-height-relaxed;
+        margin-bottom: $spacing-8;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-4;
+        
+        @include tablet {
+            flex-direction: row;
+            justify-content: center;
+        }
+    }
+}
+
+// ============================================
+// CTA BOX
+// ============================================
+
+.cta-box {
+    position: relative;
+    padding: $spacing-8;
+    background: $color-midnight-light;
+    border: 1px solid rgba($color-silver, 0.1);
+    border-radius: $border-radius-xl;
+    overflow: hidden;
+    
+    @include tablet {
+        padding: $spacing-12;
+    }
+    
+    // Glow effect
+    &::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba($color-security-red, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+    }
+    
+    &__content {
+        position: relative;
+        z-index: 1;
+    }
+    
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-3;
+        
+        @include tablet {
+            font-size: $font-size-3xl;
+        }
+    }
+    
+    &__description {
+        font-size: $font-size-base;
+        color: $color-gray-400;
+        margin-bottom: $spacing-6;
+    }
+    
+    &__features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-3;
+        margin-bottom: $spacing-6;
+    }
+    
+    &__feature {
+        display: flex;
+        align-items: center;
+        gap: $spacing-2;
+        font-size: $font-size-sm;
+        color: $color-gray-300;
+        
+        svg {
+            width: 18px;
+            height: 18px;
+            color: $color-security-red;
+            flex-shrink: 0;
+        }
+    }
+}
+
+// ============================================
+// CTA HERO
+// ============================================
+
+.cta-hero {
+    position: relative;
+    padding: $spacing-12 0;
+    background: linear-gradient(135deg, $color-midnight 0%, $color-midnight-light 100%);
+    overflow: hidden;
+    
+    @include tablet {
+        padding: $spacing-16 0;
+    }
+    
+    // Decorative elements
+    &__shapes {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+    
+    &__shape {
+        position: absolute;
+        border-radius: 50%;
+        
+        &--1 {
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba($color-security-red, 0.15) 0%, transparent 70%);
+        }
+        
+        &--2 {
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba($color-silver, 0.1) 0%, transparent 70%);
+        }
+    }
+    
+    &__container {
+        @include container;
+        position: relative;
+        z-index: 1;
+    }
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-8;
+        align-items: center;
+        
+        @include desktop {
+            grid-template-columns: 1fr 1fr;
+            gap: $spacing-12;
+        }
+    }
+    
+    &__content {
+        text-align: center;
+        
+        @include desktop {
+            text-align: left;
+        }
+    }
+    
+    &__badge {
+        display: inline-flex;
+        align-items: center;
+        gap: $spacing-2;
+        padding: $spacing-2 $spacing-4;
+        background: rgba($color-security-red, 0.1);
+        border: 1px solid rgba($color-security-red, 0.2);
+        border-radius: $border-radius-full;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-security-red;
+        margin-bottom: $spacing-4;
+        
+        &::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: $color-security-red;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+    }
+    
+    &__title {
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        line-height: $line-height-tight;
+        margin-bottom: $spacing-4;
+        
+        @include tablet {
+            font-size: $font-size-4xl;
+        }
+        
+        @include desktop {
+            font-size: $font-size-5xl;
+        }
+    }
+    
+    &__description {
+        font-size: $font-size-lg;
+        color: $color-gray-400;
+        line-height: $line-height-relaxed;
+        margin-bottom: $spacing-8;
+        
+        @include desktop {
+            font-size: $font-size-xl;
+        }
+    }
+    
+    &__form {
+        background: $color-midnight;
+        border: 1px solid rgba($color-silver, 0.1);
+        border-radius: $border-radius-xl;
+        padding: $spacing-6;
+        
+        @include tablet {
+            padding: $spacing-8;
+        }
+    }
+    
+    &__form-title {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-semibold;
+        color: $color-white;
+        margin-bottom: $spacing-2;
+    }
+    
+    &__form-subtitle {
+        font-size: $font-size-sm;
+        color: $color-gray-500;
+        margin-bottom: $spacing-6;
+    }
+}
+
+// ============================================
+// CTA SMALL
+// ============================================
+
+.cta-small {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-4 $spacing-6;
+    background: $color-midnight-light;
+    border: 1px solid rgba($color-silver, 0.1);
+    border-radius: $border-radius-lg;
+    gap: $spacing-4;
+    
+    &__content {
+        flex: 1;
+    }
+    
+    &__title {
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $color-white;
+        margin-bottom: 2px;
+    }
+    
+    &__description {
+        font-size: $font-size-sm;
+        color: $color-gray-400;
+    }
+    
+    &__action {
+        flex-shrink: 0;
+    }
+}
+
+// ============================================
+// CTA SPLIT
+// ============================================
+
+.cta-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-8;
+    
+    @include desktop {
+        grid-template-columns: 1fr 1fr;
+        gap: $spacing-12;
+    }
+    
+    &__image {
+        position: relative;
+        border-radius: $border-radius-xl;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        &-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba($color-midnight, 0.8), transparent);
+        }
+        
+        &-content {
+            position: absolute;
+            bottom: $spacing-6;
+            left: $spacing-6;
+            right: $spacing-6;
+        }
+        
+        &-title {
+            font-size: $font-size-xl;
+            font-weight: $font-weight-semibold;
+            color: $color-white;
+            margin-bottom: $spacing-2;
+        }
+        
+        &-description {
+            font-size: $font-size-sm;
+            color: $color-gray-300;
+        }
+    }
+    
+    &__content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    &__subtitle {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-security-red;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: $spacing-3;
+    }
+    
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        line-height: $line-height-tight;
+        margin-bottom: $spacing-4;
+        
+        @include tablet {
+            font-size: $font-size-3xl;
+        }
+    }
+    
+    &__description {
+        font-size: $font-size-base;
+        color: $color-gray-400;
+        line-height: $line-height-relaxed;
+        margin-bottom: $spacing-6;
+    }
+    
+    &__list {
+        margin-bottom: $spacing-6;
+        
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: $spacing-3;
+            margin-bottom: $spacing-3;
+            font-size: $font-size-base;
+            color: $color-gray-300;
+            
+            svg {
+                width: 20px;
+                height: 20px;
+                color: $color-security-red;
+                flex-shrink: 0;
+                margin-top: 2px;
+            }
+        }
+    }
+}
+

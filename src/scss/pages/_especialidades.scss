@@ -1,0 +1,447 @@
+// ============================================
+// ESPECIALIDADES - ASEGURA
+// Estilos de la página de especialidades SST
+// ============================================
+
+// ============================================
+// SPECIALTY HERO
+// ============================================
+
+.specialty-hero {
+    position: relative;
+    padding: calc($nav-height-mobile + $spacing-12) 0 $spacing-12;
+    background: $color-midnight;
+    overflow: hidden;
+    
+    @include tablet {
+        padding: calc($nav-height + $spacing-16) 0 $spacing-16;
+    }
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(ellipse at 50% 100%, rgba($color-security-red, 0.15) 0%, transparent 60%),
+            linear-gradient(180deg, $color-midnight 0%, $color-midnight-light 100%);
+        pointer-events: none;
+    }
+    
+    &__container {
+        @include container;
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+    
+    &__badge {
+        display: inline-block;
+        padding: $spacing-2 $spacing-4;
+        background: rgba($color-security-red, 0.1);
+        border: 1px solid rgba($color-security-red, 0.2);
+        border-radius: $border-radius-full;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-security-red;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: $spacing-4;
+    }
+    
+    &__title {
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-4;
+        
+        @include tablet {
+            font-size: $font-size-4xl;
+        }
+        
+        @include desktop {
+            font-size: $font-size-5xl;
+        }
+    }
+    
+    &__subtitle {
+        font-size: $font-size-lg;
+        color: $color-gray-400;
+        max-width: 700px;
+        margin: 0 auto $spacing-8;
+        
+        @include tablet {
+            font-size: $font-size-xl;
+        }
+    }
+    
+    &__features {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: $spacing-4;
+        margin-bottom: $spacing-8;
+        
+        &-item {
+            display: flex;
+            align-items: center;
+            gap: $spacing-2;
+            font-size: $font-size-sm;
+            color: $color-gray-300;
+            
+            svg {
+                width: 18px;
+                height: 18px;
+                color: $color-security-red;
+            }
+        }
+    }
+}
+
+// ============================================
+// SST PROCESS
+// ============================================
+
+.sst-process {
+    @include section;
+    
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-12;
+    }
+    
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-3;
+        
+        @include tablet {
+            font-size: $font-size-3xl;
+        }
+    }
+    
+    &__subtitle {
+        font-size: $font-size-base;
+        color: $color-gray-400;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    &__steps {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-8;
+        
+        @include tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        @include desktop {
+            grid-template-columns: repeat(5, 1fr);
+            gap: $spacing-4;
+        }
+    }
+    
+    &__step {
+        position: relative;
+        text-align: center;
+        
+        @include desktop {
+            &:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                top: 40px;
+                right: -$spacing-2;
+                width: calc(100% - 80px);
+                height: 2px;
+                background: linear-gradient(90deg, $color-security-red, rgba($color-security-red, 0.3));
+            }
+        }
+        
+        &-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto $spacing-4;
+            background: $color-midnight;
+            border: 2px solid $color-security-red;
+            border-radius: 50%;
+            font-size: $font-size-2xl;
+            font-weight: $font-weight-bold;
+            color: $color-security-red;
+            position: relative;
+            z-index: 1;
+        }
+        
+        &-title {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            color: $color-white;
+            margin-bottom: $spacing-2;
+        }
+        
+        &-description {
+            font-size: $font-size-sm;
+            color: $color-gray-400;
+            line-height: $line-height-relaxed;
+        }
+    }
+}
+
+// ============================================
+// SST BENEFITS
+// ============================================
+
+.sst-benefits {
+    @include section-alt;
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-8;
+        align-items: center;
+        
+        @include desktop {
+            grid-template-columns: 1fr 1fr;
+            gap: $spacing-12;
+        }
+    }
+    
+    &__image {
+        position: relative;
+        border-radius: $border-radius-2xl;
+        overflow: hidden;
+        
+        img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+        
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba($color-midnight, 0.6), transparent);
+            pointer-events: none;
+        }
+    }
+    
+    &__content {
+        &-title {
+            font-size: $font-size-2xl;
+            font-weight: $font-weight-bold;
+            color: $color-white;
+            margin-bottom: $spacing-4;
+            
+            @include tablet {
+                font-size: $font-size-3xl;
+            }
+        }
+        
+        &-description {
+            font-size: $font-size-base;
+            color: $color-gray-400;
+            line-height: $line-height-relaxed;
+            margin-bottom: $spacing-6;
+        }
+    }
+    
+    &__list {
+        margin-bottom: $spacing-6;
+        
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: $spacing-3;
+            margin-bottom: $spacing-4;
+            font-size: $font-size-base;
+            color: $color-gray-300;
+            
+            svg {
+                width: 22px;
+                height: 22px;
+                color: $color-security-red;
+                flex-shrink: 0;
+                margin-top: 2px;
+            }
+        }
+    }
+}
+
+// ============================================
+// SST COMPLIANCE
+// ============================================
+
+.sst-compliance {
+    @include section;
+    
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-12;
+    }
+    
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-3;
+        
+        @include tablet {
+            font-size: $font-size-3xl;
+        }
+    }
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-6;
+        
+        @include tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        @include desktop {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    
+    &__card {
+        background: $color-midnight-light;
+        border: 1px solid rgba($color-silver, 0.1);
+        border-radius: $border-radius-xl;
+        padding: $spacing-6;
+        text-align: center;
+        transition: all $transition-base;
+        
+        &:hover {
+            border-color: $color-security-red;
+            transform: translateY(-4px);
+        }
+        
+        &-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto $spacing-4;
+            background: rgba($color-security-red, 0.1);
+            border-radius: $border-radius-lg;
+            
+            svg {
+                width: 28px;
+                height: 28px;
+                color: $color-security-red;
+            }
+        }
+        
+        &-title {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            color: $color-white;
+            margin-bottom: $spacing-2;
+        }
+        
+        &-description {
+            font-size: $font-size-sm;
+            color: $color-gray-400;
+        }
+    }
+}
+
+// ============================================
+// SUNAFIL INFO
+// ============================================
+
+.sunafil-info {
+    @include section-alt;
+    
+    &__container {
+        @include container;
+    }
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-8;
+        
+        @include desktop {
+            grid-template-columns: 1fr 1fr;
+            gap: $spacing-12;
+        }
+    }
+    
+    &__content {
+        &-title {
+            font-size: $font-size-2xl;
+            font-weight: $font-weight-bold;
+            color: $color-white;
+            margin-bottom: $spacing-4;
+            
+            @include tablet {
+                font-size: $font-size-3xl;
+            }
+        }
+        
+        &-description {
+            font-size: $font-size-base;
+            color: $color-gray-400;
+            line-height: $line-height-relaxed;
+            margin-bottom: $spacing-6;
+        }
+    }
+    
+    &__list {
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: $spacing-3;
+            margin-bottom: $spacing-4;
+            font-size: $font-size-base;
+            color: $color-gray-300;
+            
+            svg {
+                width: 20px;
+                height: 20px;
+                color: $color-security-red;
+                flex-shrink: 0;
+                margin-top: 2px;
+            }
+        }
+    }
+    
+    &__stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $spacing-4;
+    }
+    
+    &__stat {
+        background: $color-midnight;
+        border: 1px solid rgba($color-silver, 0.1);
+        border-radius: $border-radius-lg;
+        padding: $spacing-6;
+        text-align: center;
+        
+        &-number {
+            font-size: $font-size-3xl;
+            font-weight: $font-weight-bold;
+            color: $color-security-red;
+            line-height: 1;
+            margin-bottom: $spacing-2;
+        }
+        
+        &-label {
+            font-size: $font-size-sm;
+            color: $color-gray-400;
+        }
+    }
+}
+

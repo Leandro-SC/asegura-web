@@ -1,0 +1,602 @@
+// ============================================
+// GRID - ASEGURA
+// Sistema de grid responsive
+// ============================================
+
+// ============================================
+// CONTAINER
+// ============================================
+
+.container {
+    @include container;
+}
+
+// ============================================
+// ROW
+// ============================================
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 calc($spacing-4 * -1);
+    
+    &--no-gutter {
+        margin: 0;
+    }
+    
+    &--gap-0 {
+        margin: 0;
+        
+        > [class*="col-"] {
+            padding: 0;
+        }
+    }
+    
+    &--gap-2 {
+        margin: 0 calc($spacing-2 / 2);
+        
+        > [class*="col-"] {
+            padding: 0 calc($spacing-2 / 2);
+        }
+    }
+    
+    &--gap-4 {
+        margin: 0 calc($spacing-4 / 2);
+        
+        > [class*="col-"] {
+            padding: 0 calc($spacing-4 / 2);
+        }
+    }
+    
+    &--gap-6 {
+        margin: 0 calc($spacing-6 / 2);
+        
+        > [class*="col-"] {
+            padding: 0 calc($spacing-6 / 2);
+        }
+    }
+    
+    &--gap-8 {
+        margin: 0 calc($spacing-8 / 2);
+        
+        > [class*="col-"] {
+            padding: 0 calc($spacing-8 / 2);
+        }
+    }
+    
+    &--align-center {
+        align-items: center;
+    }
+    
+    &--align-start {
+        align-items: flex-start;
+    }
+    
+    &--align-end {
+        align-items: flex-end;
+    }
+    
+    &--justify-center {
+        justify-content: center;
+    }
+    
+    &--justify-between {
+        justify-content: space-between;
+    }
+    
+    &--justify-end {
+        justify-content: flex-end;
+    }
+    
+    &--direction-column {
+        flex-direction: column;
+    }
+    
+    @include tablet {
+        &--tablet-direction-row {
+            flex-direction: row;
+        }
+    }
+    
+    @include desktop {
+        &--desktop-direction-row {
+            flex-direction: row;
+        }
+    }
+}
+
+// ============================================
+// COLUMNS
+// ============================================
+
+[class*="col-"] {
+    width: 100%;
+    padding: 0 $spacing-4;
+    
+    @include tablet {
+        padding: 0 $spacing-4;
+    }
+}
+
+// Columns mobile first
+.col {
+    &-auto {
+        flex: 0 0 auto;
+        width: auto;
+        padding: 0 $spacing-4;
+    }
+    
+    &-1 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-2 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-5 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-7 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-9 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-10 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-11 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+    
+    &-12 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0 $spacing-4;
+    }
+}
+
+// Tablet columns
+@include tablet {
+    .col {
+        &-tablet-auto {
+            flex: 0 0 auto;
+            width: auto;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-1 {
+            flex: 0 0 8.333333%;
+            max-width: 8.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-2 {
+            flex: 0 0 16.666667%;
+            max-width: 16.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-3 {
+            flex: 0 0 25%;
+            max-width: 25%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-4 {
+            flex: 0 0 33.333333%;
+            max-width: 33.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-5 {
+            flex: 0 0 41.666667%;
+            max-width: 41.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-7 {
+            flex: 0 0 58.333333%;
+            max-width: 58.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-8 {
+            flex: 0 0 66.666667%;
+            max-width: 66.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-9 {
+            flex: 0 0 75%;
+            max-width: 75%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-10 {
+            flex: 0 0 83.333333%;
+            max-width: 83.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-11 {
+            flex: 0 0 91.666667%;
+            max-width: 91.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-tablet-12 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 $spacing-4;
+        }
+    }
+}
+
+// Desktop columns
+@include desktop {
+    .col {
+        &-desktop-auto {
+            flex: 0 0 auto;
+            width: auto;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-1 {
+            flex: 0 0 8.333333%;
+            max-width: 8.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-2 {
+            flex: 0 0 16.666667%;
+            max-width: 16.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-3 {
+            flex: 0 0 25%;
+            max-width: 25%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-4 {
+            flex: 0 0 33.333333%;
+            max-width: 33.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-5 {
+            flex: 0 0 41.666667%;
+            max-width: 41.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-7 {
+            flex: 0 0 58.333333%;
+            max-width: 58.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-8 {
+            flex: 0 0 66.666667%;
+            max-width: 66.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-9 {
+            flex: 0 0 75%;
+            max-width: 75%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-10 {
+            flex: 0 0 83.333333%;
+            max-width: 83.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-11 {
+            flex: 0 0 91.666667%;
+            max-width: 91.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-desktop-12 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 $spacing-4;
+        }
+    }
+}
+
+// Desktop XL columns
+@include desktopXL {
+    .col {
+        &-xl-1 {
+            flex: 0 0 8.333333%;
+            max-width: 8.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-2 {
+            flex: 0 0 16.666667%;
+            max-width: 16.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-3 {
+            flex: 0 0 25%;
+            max-width: 25%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-4 {
+            flex: 0 0 33.333333%;
+            max-width: 33.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-5 {
+            flex: 0 0 41.666667%;
+            max-width: 41.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-7 {
+            flex: 0 0 58.333333%;
+            max-width: 58.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-8 {
+            flex: 0 0 66.666667%;
+            max-width: 66.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-9 {
+            flex: 0 0 75%;
+            max-width: 75%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-10 {
+            flex: 0 0 83.333333%;
+            max-width: 83.333333%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-11 {
+            flex: 0 0 91.666667%;
+            max-width: 91.666667%;
+            padding: 0 $spacing-4;
+        }
+        
+        &-xl-12 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 $spacing-4;
+        }
+    }
+}
+
+// ============================================
+// OFFSET
+// ============================================
+
+.offset {
+    &-0 {
+        margin-left: 0;
+    }
+    
+    &-1 {
+        margin-left: 8.333333%;
+    }
+    
+    &-2 {
+        margin-left: 16.666667%;
+    }
+    
+    &-3 {
+        margin-left: 25%;
+    }
+    
+    &-4 {
+        margin-left: 33.333333%;
+    }
+    
+    &-5 {
+        margin-left: 41.666667%;
+    }
+    
+    &-6 {
+        margin-left: 50%;
+    }
+    
+    &-7 {
+        margin-left: 58.333333%;
+    }
+    
+    &-8 {
+        margin-left: 66.666667%;
+    }
+    
+    &-9 {
+        margin-left: 75%;
+    }
+    
+    &-10 {
+        margin-left: 83.333333%;
+    }
+    
+    &-11 {
+        margin-left: 91.666667%;
+    }
+}
+
+@include tablet {
+    .offset-tablet {
+        &-0 {
+            margin-left: 0;
+        }
+        
+        &-1 {
+            margin-left: 8.333333%;
+        }
+        
+        &-2 {
+            margin-left: 16.666667%;
+        }
+        
+        &-3 {
+            margin-left: 25%;
+        }
+        
+        &-4 {
+            margin-left: 33.333333%;
+        }
+        
+        &-5 {
+            margin-left: 41.666667%;
+        }
+        
+        &-6 {
+            margin-left: 50%;
+        }
+        
+        &-7 {
+            margin-left: 58.333333%;
+        }
+        
+        &-8 {
+            margin-left: 66.666667%;
+        }
+        
+        &-9 {
+            margin-left: 75%;
+        }
+        
+        &-10 {
+            margin-left: 83.333333%;
+        }
+        
+        &-11 {
+            margin-left: 91.666667%;
+        }
+    }
+}
+
+@include desktop {
+    .offset-desktop {
+        &-0 {
+            margin-left: 0;
+        }
+        
+        &-1 {
+            margin-left: 8.333333%;
+        }
+        
+        &-2 {
+            margin-left: 16.666667%;
+        }
+        
+        &-3 {
+            margin-left: 25%;
+        }
+        
+        &-4 {
+            margin-left: 33.333333%;
+        }
+        
+        &-5 {
+            margin-left: 41.666667%;
+        }
+        
+        &-6 {
+            margin-left: 50%;
+        }
+        
+        &-7 {
+            margin-left: 58.333333%;
+        }
+        
+        &-8 {
+            margin-left: 66.666667%;
+        }
+        
+        &-9 {
+            margin-left: 75%;
+        }
+        
+        &-10 {
+            margin-left: 83.333333%;
+        }
+        
+        &-11 {
+            margin-left: 91.666667%;
+        }
+    }
+}
+

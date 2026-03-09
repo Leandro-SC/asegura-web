@@ -1,0 +1,367 @@
+// ============================================
+// BUTTONS - ASEGURA
+// Estilos de botones
+// ============================================
+
+// ============================================
+// BASE BUTTON
+// ============================================
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: $btn-min-height;
+    padding: $btn-padding-y $btn-padding-x;
+    font-family: $font-primary;
+    font-size: $btn-font-size;
+    font-weight: $btn-font-weight;
+    line-height: 1;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    border-radius: $btn-border-radius;
+    cursor: pointer;
+    transition: all $transition-base;
+    white-space: nowrap;
+    
+    // Iconos
+    svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+    }
+    
+    &--icon-left {
+        svg {
+            margin-right: $spacing-2;
+        }
+    }
+    
+    &--icon-right {
+        svg {
+            margin-left: $spacing-2;
+        }
+    }
+    
+    // Estados
+    &:disabled,
+    &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+    
+    // Tamaños
+    &--sm {
+        min-height: $btn-min-height-sm;
+        padding: $spacing-2 $spacing-4;
+        font-size: $font-size-sm;
+        
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+    }
+    
+    &--lg {
+        min-height: $btn-min-height-lg;
+        padding: $spacing-4 $spacing-8;
+        font-size: $font-size-lg;
+        
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+    
+    &--xl {
+        min-height: 60px;
+        padding: $spacing-5 $spacing-10;
+        font-size: $font-size-xl;
+        
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+    }
+    
+    // Full width
+    &--full {
+        width: 100%;
+    }
+}
+
+// ============================================
+// BUTTON PRIMARY
+// ============================================
+
+.btn-primary {
+    @include btn-primary;
+    
+    &--outline {
+        @include btn-outline;
+    }
+}
+
+// ============================================
+// BUTTON SECONDARY
+// ============================================
+
+.btn-secondary {
+    @include btn-secondary;
+    
+    &--outline {
+        @include btn-outline;
+        border-color: rgba($color-silver, 0.3);
+        
+        &:hover {
+            border-color: $color-silver;
+        }
+    }
+}
+
+// ============================================
+// BUTTON GHOST
+// ============================================
+
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: $btn-min-height;
+    padding: $btn-padding-y $btn-padding-x;
+    font-family: $font-primary;
+    font-size: $btn-font-size;
+    font-weight: $btn-font-weight;
+    line-height: 1;
+    color: $color-silver;
+    background: transparent;
+    border: none;
+    border-radius: $btn-border-radius;
+    cursor: pointer;
+    transition: all $transition-base;
+    text-decoration: none;
+    
+    &:hover {
+        color: $color-white;
+        background: rgba($color-white, 0.05);
+    }
+}
+
+// ============================================
+// BUTTON RED / CTA
+// ============================================
+
+.btn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: $btn-min-height;
+    padding: $btn-padding-y $btn-padding-x;
+    font-family: $font-primary;
+    font-size: $btn-font-size;
+    font-weight: $btn-font-weight;
+    line-height: 1;
+    color: $color-white;
+    background: linear-gradient(135deg, $color-security-red 0%, $color-security-red-dark 100%);
+    border: none;
+    border-radius: $btn-border-radius;
+    cursor: pointer;
+    transition: all $transition-base;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba($color-security-red, 0.3);
+    
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba($color-security-red, 0.4);
+        color: $color-white;
+    }
+    
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+// ============================================
+// BUTTON WHATSAPP
+// ============================================
+
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: $btn-min-height;
+    padding: $btn-padding-y $btn-padding-x;
+    font-family: $font-primary;
+    font-size: $btn-font-size;
+    font-weight: $btn-font-weight;
+    line-height: 1;
+    color: $color-white;
+    background: #25D366;
+    border: none;
+    border-radius: $btn-border-radius;
+    cursor: pointer;
+    transition: all $transition-base;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    
+    svg {
+        width: 20px;
+        height: 20px;
+        margin-right: $spacing-2;
+    }
+    
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        color: $color-white;
+        background: #22c55e;
+    }
+}
+
+// ============================================
+// BUTTON GROUP
+// ============================================
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-4;
+    
+    &--center {
+        justify-content: center;
+    }
+    
+    &--between {
+        justify-content: space-between;
+    }
+    
+    &--column {
+        flex-direction: column;
+        
+        @include tablet {
+            flex-direction: row;
+        }
+    }
+}
+
+// ============================================
+// FLOATING WHATSAPP BUTTON
+// ============================================
+
+.whatsapp-float {
+    position: fixed;
+    bottom: $spacing-6;
+    right: $spacing-6;
+    z-index: $z-index-whatsapp;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    transition: all $transition-base;
+    animation: pulse-whatsapp 2s infinite;
+    
+    @keyframes pulse-whatsapp {
+        0%, 100% {
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        }
+        50% {
+            box-shadow: 0 4px 30px rgba(37, 211, 102, 0.6);
+        }
+    }
+    
+    svg {
+        width: 28px;
+        height: 28px;
+        color: $color-white;
+    }
+    
+    &:hover {
+        transform: scale(1.1);
+        background: #22c55e;
+    }
+    
+    &__message {
+        position: absolute;
+        bottom: 100%;
+        right: 0;
+        margin-bottom: $spacing-2;
+        padding: $spacing-2 $spacing-3;
+        background: $color-white;
+        color: $color-midnight;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-medium;
+        border-radius: $border-radius-md;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all $transition-fast;
+        
+        &::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            right: $spacing-4;
+            border: 6px solid transparent;
+            border-top-color: $color-white;
+        }
+    }
+    
+    &:hover &__message {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+// ============================================
+// SCROLL TO TOP
+// ============================================
+
+.scroll-top {
+    position: fixed;
+    bottom: $spacing-6;
+    right: $spacing-6;
+    width: 44px;
+    height: 44px;
+    background: $color-midnight-light;
+    border: 1px solid rgba($color-silver, 0.2);
+    border-radius: $border-radius-md;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all $transition-base;
+    z-index: $z-index-fixed;
+    
+    &.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    
+    svg {
+        width: 20px;
+        height: 20px;
+        color: $color-silver;
+    }
+    
+    &:hover {
+        background: $color-security-red;
+        border-color: $color-security-red;
+        
+        svg {
+            color: $color-white;
+        }
+    }
+}
+

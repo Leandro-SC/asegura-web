@@ -1,0 +1,426 @@
+// ============================================
+// NOSOTROS - ASEGURA
+// Estilos de la página nosotros
+// ============================================
+
+// ============================================
+// ABOUT HERO
+// ============================================
+
+.about-hero {
+    position: relative;
+    padding: calc($nav-height-mobile + $spacing-12) 0 $spacing-12;
+    background: $color-midnight;
+    overflow: hidden;
+    
+    @include tablet {
+        padding: calc($nav-height + $spacing-16) 0 $spacing-16;
+    }
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(ellipse at 70% 30%, rgba($color-security-red, 0.1) 0%, transparent 50%),
+            linear-gradient(180deg, $color-midnight 0%, $color-midnight-light 100%);
+        pointer-events: none;
+    }
+    
+    &__container {
+        @include container;
+        position: relative;
+        z-index: 1;
+    }
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-8;
+        align-items: center;
+        
+        @include desktop {
+            grid-template-columns: 1fr 1fr;
+            gap: $spacing-12;
+        }
+    }
+    
+    &__content {
+        text-align: center;
+        
+        @include desktop {
+            text-align: left;
+        }
+    }
+    
+    &__label {
+        display: inline-block;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-security-red;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: $spacing-4;
+    }
+    
+    &__title {
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-4;
+        
+        @include tablet {
+            font-size: $font-size-4xl;
+        }
+    }
+    
+    &__subtitle {
+        font-size: $font-size-lg;
+        color: $color-gray-400;
+        line-height: $line-height-relaxed;
+        margin-bottom: $spacing-6;
+        
+        @include tablet {
+            font-size: $font-size-xl;
+        }
+    }
+    
+    &__image {
+        position: relative;
+        
+        img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: $border-radius-2xl;
+        }
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid $color-security-red;
+            border-radius: $border-radius-2xl;
+            z-index: -1;
+            
+            @include desktop {
+                display: block;
+            }
+            
+            @media (max-width: 1023px) {
+                display: none;
+            }
+        }
+    }
+}
+
+// ============================================
+// MISION VISION
+// ============================================
+
+.mision-vision {
+    @include section-alt;
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-6;
+        
+        @include tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    &__card {
+        background: $color-midnight;
+        border: 1px solid rgba($color-silver, 0.1);
+        border-radius: $border-radius-xl;
+        padding: $spacing-8;
+        text-align: center;
+        
+        &-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            margin: 0 auto $spacing-5;
+            background: rgba($color-security-red, 0.1);
+            border-radius: $border-radius-lg;
+            
+            svg {
+                width: 32px;
+                height: 32px;
+                color: $color-security-red;
+            }
+        }
+        
+        &-title {
+            font-size: $font-size-xl;
+            font-weight: $font-weight-semibold;
+            color: $color-white;
+            margin-bottom: $spacing-3;
+        }
+        
+        &-description {
+            font-size: $font-size-base;
+            color: $color-gray-400;
+            line-height: $line-height-relaxed;
+        }
+    }
+}
+
+// ============================================
+// VALUES
+// ============================================
+
+.values {
+    @include section;
+    
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-12;
+    }
+    
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-3;
+        
+        @include tablet {
+            font-size: $font-size-3xl;
+        }
+    }
+    
+    &__subtitle {
+        font-size: $font-size-base;
+        color: $color-gray-400;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-6;
+        
+        @include tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        @include desktop {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+    
+    &__item {
+        text-align: center;
+        padding: $spacing-6;
+        
+        &-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto $spacing-4;
+            background: rgba($color-security-red, 0.1);
+            border-radius: $border-radius-lg;
+            
+            svg {
+                width: 28px;
+                height: 28px;
+                color: $color-security-red;
+            }
+        }
+        
+        &-title {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            color: $color-white;
+            margin-bottom: $spacing-2;
+        }
+        
+        &-description {
+            font-size: $font-size-sm;
+            color: $color-gray-400;
+        }
+    }
+}
+
+// ============================================
+// TEAM
+// ============================================
+
+.team {
+    @include section-alt;
+    
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-12;
+    }
+    
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-3;
+        
+        @include tablet {
+            font-size: $font-size-3xl;
+        }
+    }
+    
+    &__subtitle {
+        font-size: $font-size-base;
+        color: $color-gray-400;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-6;
+        
+        @include tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        @include desktop {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+}
+
+// ============================================
+// CERTIFICATIONS
+// ============================================
+
+.certifications {
+    @include section;
+    
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-12;
+    }
+    
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-3;
+        
+        @include tablet {
+            font-size: $font-size-3xl;
+        }
+    }
+    
+    &__grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: $spacing-8;
+    }
+    
+    &__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $spacing-3;
+        
+        &-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: $color-midnight-light;
+            border: 1px solid rgba($color-silver, 0.2);
+            border-radius: $border-radius-lg;
+            
+            svg {
+                width: 40px;
+                height: 40px;
+                color: $color-silver;
+            }
+        }
+        
+        &-name {
+            font-size: $font-size-sm;
+            font-weight: $font-weight-medium;
+            color: $color-gray-300;
+            text-align: center;
+        }
+    }
+}
+
+// ============================================
+// PRIVACY SECTION
+// ============================================
+
+.privacy-section {
+    @include section-alt;
+    
+    &__content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-white;
+        margin-bottom: $spacing-6;
+        
+        @include tablet {
+            font-size: $font-size-3xl;
+        }
+    }
+    
+    &__text {
+        font-size: $font-size-base;
+        color: $color-gray-300;
+        line-height: $line-height-relaxed;
+        margin-bottom: $spacing-6;
+        
+        h3 {
+            font-size: $font-size-xl;
+            font-weight: $font-weight-semibold;
+            color: $color-white;
+            margin-top: $spacing-8;
+            margin-bottom: $spacing-4;
+        }
+        
+        ul {
+            margin-bottom: $spacing-4;
+            
+            li {
+                position: relative;
+                padding-left: $spacing-5;
+                margin-bottom: $spacing-2;
+                color: $color-gray-300;
+                
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 8px;
+                    width: 6px;
+                    height: 6px;
+                    background: $color-security-red;
+                    border-radius: 50%;
+                }
+            }
+        }
+    }
+}
+
